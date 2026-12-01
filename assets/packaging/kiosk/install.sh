@@ -4,11 +4,11 @@ target=$1
 source=/project/kiosk
 payload=$source/payload
 version=$(python3 -c 'import json; print(json.load(open("/project/kiosk/payload/bundle.json"))["version"])')
-for group in carvera video render input dialout; do
+for group in carvera video render input dialout plugdev; do
     chroot "$target" groupadd -f "$group"
 done
 chroot "$target" useradd --system --create-home --home-dir /var/lib/carvera --gid carvera \
-    --groups video,render,input,dialout --shell /usr/sbin/nologin carvera
+    --groups video,render,input,dialout,plugdev --shell /usr/sbin/nologin carvera
 chroot "$target" usermod --password '*' --groups adm,systemd-journal --shell /bin/bash carvera-admin
 chroot "$target" useradd --create-home --shell /bin/bash --password '*' kiosk-admin
 install -d -m 0700 "$target/var/lib/carvera-system"
